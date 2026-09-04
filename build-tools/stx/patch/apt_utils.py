@@ -8,6 +8,7 @@ import logging
 import os
 import shutil
 import sys
+import tempfile
 
 import constants
 
@@ -18,7 +19,7 @@ import utils
 
 
 DEFAULT_APT_WORKSPACE = os.path.join(constants.LOADBUILD_ROOT, 'patch_workspace')
-TEMP_APT_SRC_PATH = "/tmp/patch_apt_source_list"
+TEMP_APT_SRC_PREFIX = "patch_apt_source_list_"
 
 # TODO: Logic for parsing image-layers.conf is duplicated by build-image.
 #       It should be centralized in some utility module, like discovery.py
@@ -113,18 +114,21 @@ def get_apt_fetcher(workspace_dir:str = DEFAULT_APT_WORKSPACE) -> repo_manage.Ap
 
     apt_repos = get_stx_local_repo_names()
 
-    # Setup input apt source file
-    with open(TEMP_APT_SRC_PATH, 'w', encoding="utf-8") as apt_src_file:
-        repo_url = utils.get_env_variable('REPOMGR_DEPLOY_URL')
+    repo_url = utils.get_env_variable('REPOMGR_DEPLOY_URL')
 
-        for apt_repo in apt_repos:
-            apt_repo = f"deb [trusted=yes] {repo_url}{apt_repo} {constants.STX_DEFAULT_DISTRO_CODENAME} main\n"
-            apt_src_file.write(apt_repo)
+    # Create unique temp apt source.list file
+    apt_src_fd, apt_src_path = tempfile.mkstemp(prefix=TEMP_APT_SRC_PREFIX)
+    try:
+        # Fill in local aptly repos in source.list file
+        with os.fdopen(apt_src_fd, 'w', encoding="utf-8") as apt_src_file:
+            for apt_repo in apt_repos:
+                apt_repo = f"deb [trusted=yes] {repo_url}{apt_repo} {constants.STX_DEFAULT_DISTRO_CODENAME} main\n"
+                apt_src_file.write(apt_repo)
 
-    # Initialize the apt wrapper object
-    apt_fetcher = repo_manage.AptFetch(logger, TEMP_APT_SRC_PATH, workspace_dir)
-
-    # Clean up the temp file
-    os.remove(TEMP_APT_SRC_PATH)
+        # Initialize apt wrapper object. The temp file is copied in.
+        apt_fetcher = repo_manage.AptFetch(logger, apt_src_path, workspace_dir)
+    finally:
+        # Remove temp file
+        os.remove(apt_src_path)
 
     return apt_fetcher
