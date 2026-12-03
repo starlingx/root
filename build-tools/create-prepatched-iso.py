@@ -612,16 +612,29 @@ def clean_ostree(ostree_repo: str) -> None:
     refs_by_commit = get_ostree_refs_by_commit(ostree_repo)
     logger.debug(f"Original ostree refs: {refs_by_commit}")
 
-    # Delete each commit except the latest one
-    for commit in commits[1:]:
+    # Deleting a commit writes a tombstone for it when this is true.
+    # Note: "ostree prune --delete-commit" must not be used here, because it
+    # forces core.tombstone-commits=true in the repo config before deleting.
+    cmd = ["ostree", f"--repo={ostree_repo}", "config", "set",
+           "core.tombstone-commits", "false"]
+    run_command(cmd)
 
-        # Drop ostree refs to this commit
+    # Drop the ostree refs pointing to every commit except the latest one
+    for commit in commits[1:]:
         for ref in refs_by_commit.get(commit, []):
             cmd = ["ostree", f"--repo={ostree_repo}", "refs", "--delete", ref]
             run_command(cmd)
 
-        cmd = f"ostree --repo={ostree_repo} prune --delete-commit={commit}"
-        run_command(cmd.split())
+    # Keep only the commits the remaining refs point to (no history) and
+    # delete every object that is no longer reachable
+    cmd = ["ostree", f"--repo={ostree_repo}", "prune", "--refs-only",
+           "--depth=0"]
+    run_command(cmd)
+
+    tombstones = glob.glob(f"{ostree_repo}/objects/*/*.tombstone-commit")
+    if tombstones:
+        raise Exception("Ostree repo still contains tombstone commits: "
+                        f"{tombstones}")
 
     cmd = ["ostree", "summary", "--update", f"--repo={ostree_repo}"]
     run_command(cmd)
