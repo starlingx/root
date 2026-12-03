@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: check-xmllint
+        name: Check XML files formatting
+        description: Check that XML files format matches xmllint --format option
+        entry: build-tools/pre-commit-hooks/check-xmllint
+        types_or: [xml]
+        language: script
