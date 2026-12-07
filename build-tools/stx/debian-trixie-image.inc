@@ -160,6 +160,7 @@ libsss-sudo
 libstrongswan-extra-plugins
 libstrongswan-standard-plugins
 libteam-utils
+libtss2-tcti-tabrmd0
 libunbound8
 liburing2
 libusb-1.0-0
@@ -318,6 +319,8 @@ tasksel-data
 tcpdump
 thin-provisioning-tools
 time
+tpm2-abrmd
+tpm2-tools
 traceroute
 tuned
 udhcpc
