@@ -38,15 +38,15 @@ images:
     src_ref: https://opendev.org/starlingx/app-kubevirt/commit/e894f8c4fefb3b387e4d26e885c026ea2c3a1524
     tag: stx.13.0-v1.8.2-2-trixie
   - name: docker.io/starlingx/stx-vault-manager
-    src_build_tag: master-debian-trixie-amd64-stable-20260614T220100Z.0
-    src_ref: https://opendev.org/starlingx/vault-armada-app/commit/0dcbc4e52c323008a5f7dfa64c54a4c14d4bb653
+    src_build_tag: master-debian-trixie-amd64-stable-20261209T230100Z.0
+    src_ref: https://opendev.org/starlingx/vault-armada-app/commit/1115c0c0439d578e915c15c2090909ef08adbd2d
     # Tag based on latest kubectl package version used in image
-    tag: stx.13.0-v1.35.5-trixie
+    tag: stx.14.0-v1.37.3
   - name: docker.io/starlingx/stx-openbao-manager
-    src_build_tag: master-debian-trixie-amd64-stable-20261103T230100Z.0
-    src_ref: https://opendev.org/starlingx/utilities/commit/ccf0549fab22a06ce08deff077cd35c926f8950e
+    src_build_tag: master-debian-trixie-amd64-stable-20261209T230100Z.0
+    src_ref: https://opendev.org/starlingx/utilities/commit/19ac7df4adc2d33211c101e4b56383245e51943c
     # Tag based on latest kubectl package version used in image
-    tag: stx.13.0-v1.32.10-2
+    tag: stx.14.0-v1.37.3
   - name: docker.io/starlingx/telegraf
     src_build_tag: master-debian-trixie-amd64-stable-20260713T220100Z.0
     src_ref: https://opendev.org/starlingx/app-power-metrics/commit/8a3b1bb1759f161f129832dcb17142ab9e9d64fa
