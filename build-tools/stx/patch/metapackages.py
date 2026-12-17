@@ -138,7 +138,7 @@ def edit_metapackage(apt_fetcher, metapackage_deb_path, target_dependencies=None
                 f.write("".join(control_content))
 
             # Rebuild the deb
-            cmd = ['dpkg-deb', '--build', temporary_directory, metapackage_deb_path]
+            cmd = ['dpkg-deb', '--root-owner-group', '--build', temporary_directory, metapackage_deb_path]
             subprocess.check_output(cmd)
 
         except Exception:
