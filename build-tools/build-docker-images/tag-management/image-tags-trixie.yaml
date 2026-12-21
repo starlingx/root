@@ -68,9 +68,9 @@ images:
     src_ref: https://opendev.org/starlingx/app-node-interface-metrics-exporter/commit/f7ced75f447527c7d20e06af9e510b483d61aac0
     tag: stx.14.0-v3.0.0-trixie
   - name: docker.io/starlingx/stx-oidc-client
-    src_build_tag: master-debian-trixie-amd64-stable-20260707T220100Z.0
-    src_ref: https://opendev.org/starlingx/oidc-auth-armada-app/commit/675da623dc2bfb840914fa983df49d8f7a665897
-    tag: stx.13.0-v1.0.12-trixie
+    src_build_tag: master-debian-trixie-amd64-stable-20261214T230100Z.0
+    src_ref: https://opendev.org/starlingx/oidc-auth-armada-app/commit/1ee9fcac03912d0e1dbc96f6c823685d8022c9cf
+    tag: stx.14.0-v1.0.13-trixie
   - name: docker.io/starlingx/oauth2-proxy
     src_build_tag: master-debian-trixie-amd64-stable-20260709T220100Z.0
     src_ref: https://opendev.org/starlingx/oidc-auth-armada-app/commit/44ac3c293dcb1fb4ea3b027ce8ba9a8e133f9f9b
