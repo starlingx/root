@@ -22,17 +22,17 @@ images:
     src_ref: https://opendev.org/starlingx/snmp-armada-app/commit/4060c91d45c55aae38c8b7668bcbcb687046744e
     tag: stx.13.0-v1.0.2-trixie
   - name: docker.io/starlingx/stx-ovs-manager-operator
-    src_build_tag: master-debian-trixie-amd64-stable-20260814T220100Z.0
-    src_ref: https://opendev.org/starlingx/app-openvswitch/commit/5d2935409ba66ec59978611ba311278e485071de
-    tag: stx.13.0-v1.2.0-trixie
+    src_build_tag: master-debian-trixie-amd64-stable-20261223T023423Z.0
+    src_ref: https://opendev.org/starlingx/app-openvswitch/commit/ffc5920dfd3a631d11e8f0892c9dc1467cc040b8
+    tag: stx.14.0-v1.3.0-trixie
   - name: docker.io/starlingx/stx-ovs-container
     src_build_tag: master-debian-trixie-amd64-stable-20260814T220100Z.0
     src_ref: https://opendev.org/starlingx/app-openvswitch/commit/5d2935409ba66ec59978611ba311278e485071de
     tag: stx.13.0-v1.2.0-trixie
   - name: docker.io/starlingx/stx-ovs-agent-operator
-    src_build_tag: master-debian-trixie-amd64-stable-20261030T220100Z.0
-    src_ref: https://opendev.org/starlingx/app-openvswitch/commit/6fc85b475d619292a1cf4afe4ffe2f3c1c934e8f
-    tag: stx.14.0-v1.3.0-trixie
+    src_build_tag: master-debian-trixie-amd64-stable-20261223T023423Z.0
+    src_ref: https://opendev.org/starlingx/app-openvswitch/commit/ffc5920dfd3a631d11e8f0892c9dc1467cc040b8
+    tag: stx.14.0-v1.4.0-trixie
   - name: docker.io/starlingx/stx-kubevirt-app
     src_build_tag: master-debian-trixie-amd64-stable-20261220T230100Z.0
     src_ref: https://opendev.org/starlingx/app-kubevirt/commit/b5ecb79550d7167b0ab51108c820e75302e02abe
